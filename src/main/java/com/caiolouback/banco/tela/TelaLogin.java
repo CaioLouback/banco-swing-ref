@@ -53,7 +53,7 @@ public class TelaLogin extends javax.swing.JFrame {
         jCheckBox1.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         jCheckBox1.setText("Mostrar Senha");
 
-        lbl_logo.setText("jLabel1");
+        lbl_logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/caiolouback/banco/resources/logo_login.png"))); // NOI18N
 
         javax.swing.GroupLayout painel_principalLayout = new javax.swing.GroupLayout(painel_principal);
         painel_principal.setLayout(painel_principalLayout);
@@ -72,11 +72,11 @@ public class TelaLogin extends javax.swing.JFrame {
                                 .addComponent(lbl_senha)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
                         .addGroup(painel_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(painel_principalLayout.createSequentialGroup()
-                                .addComponent(jCheckBox1)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE))
                             .addComponent(passField)
-                            .addComponent(txtField_cpf)))
+                            .addComponent(txtField_cpf)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, painel_principalLayout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jCheckBox1))))
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, painel_principalLayout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btn_entrar)
@@ -84,7 +84,7 @@ public class TelaLogin extends javax.swing.JFrame {
                         .addComponent(btn_criar_conta)))
                 .addGap(90, 90, 90))
             .addGroup(painel_principalLayout.createSequentialGroup()
-                .addGap(107, 107, 107)
+                .addContainerGap()
                 .addComponent(lbl_logo)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -94,9 +94,9 @@ public class TelaLogin extends javax.swing.JFrame {
         painel_principalLayout.setVerticalGroup(
             painel_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(painel_principalLayout.createSequentialGroup()
-                .addGap(91, 91, 91)
+                .addContainerGap()
                 .addComponent(lbl_logo)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 127, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
                 .addGroup(painel_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lbl_cpf)
                     .addComponent(txtField_cpf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
