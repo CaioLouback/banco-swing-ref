@@ -26,17 +26,112 @@ public class TelaLogin extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        painel_principal = new javax.swing.JPanel();
+        txtField_cpf = new javax.swing.JFormattedTextField();
+        btn_entrar = new javax.swing.JButton();
+        btn_criar_conta = new javax.swing.JButton();
+        passField = new javax.swing.JPasswordField();
+        lbl_cpf = new javax.swing.JLabel();
+        lbl_senha = new javax.swing.JLabel();
+        jCheckBox1 = new javax.swing.JCheckBox();
+        lbl_logo = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Login");
+        setResizable(false);
+
+        painel_principal.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        btn_entrar.setText("Entrar");
+
+        btn_criar_conta.setText("Criar");
+
+        lbl_cpf.setText("CPF:");
+
+        lbl_senha.setText("Senha:");
+
+        jCheckBox1.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        jCheckBox1.setText("Mostrar Senha");
+
+        lbl_logo.setText("jLabel1");
+
+        javax.swing.GroupLayout painel_principalLayout = new javax.swing.GroupLayout(painel_principal);
+        painel_principal.setLayout(painel_principalLayout);
+        painel_principalLayout.setHorizontalGroup(
+            painel_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, painel_principalLayout.createSequentialGroup()
+                .addGroup(painel_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, painel_principalLayout.createSequentialGroup()
+                        .addGroup(painel_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(painel_principalLayout.createSequentialGroup()
+                                .addGap(74, 74, 74)
+                                .addComponent(lbl_cpf)
+                                .addGap(17, 17, 17))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, painel_principalLayout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(lbl_senha)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
+                        .addGroup(painel_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(painel_principalLayout.createSequentialGroup()
+                                .addComponent(jCheckBox1)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE))
+                            .addComponent(passField)
+                            .addComponent(txtField_cpf)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, painel_principalLayout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btn_entrar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btn_criar_conta)))
+                .addGap(90, 90, 90))
+            .addGroup(painel_principalLayout.createSequentialGroup()
+                .addGap(107, 107, 107)
+                .addComponent(lbl_logo)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        painel_principalLayout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {btn_criar_conta, btn_entrar});
+
+        painel_principalLayout.setVerticalGroup(
+            painel_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(painel_principalLayout.createSequentialGroup()
+                .addGap(91, 91, 91)
+                .addComponent(lbl_logo)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 127, Short.MAX_VALUE)
+                .addGroup(painel_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbl_cpf)
+                    .addComponent(txtField_cpf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(24, 24, 24)
+                .addGroup(painel_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(passField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbl_senha))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jCheckBox1)
+                .addGap(42, 42, 42)
+                .addGroup(painel_principalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btn_entrar)
+                    .addComponent(btn_criar_conta))
+                .addGap(18, 18, 18))
+        );
+
+        painel_principalLayout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {btn_criar_conta, btn_entrar});
+
+        painel_principalLayout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {passField, txtField_cpf});
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(painel_principal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(15, 15, 15))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addComponent(painel_principal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(16, 16, 16))
         );
 
         pack();
@@ -78,5 +173,14 @@ public class TelaLogin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btn_criar_conta;
+    private javax.swing.JButton btn_entrar;
+    private javax.swing.JCheckBox jCheckBox1;
+    private javax.swing.JLabel lbl_cpf;
+    private javax.swing.JLabel lbl_logo;
+    private javax.swing.JLabel lbl_senha;
+    private javax.swing.JPanel painel_principal;
+    private javax.swing.JPasswordField passField;
+    private javax.swing.JFormattedTextField txtField_cpf;
     // End of variables declaration//GEN-END:variables
 }
