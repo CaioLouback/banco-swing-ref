@@ -30,7 +30,7 @@ public record Cpf(String numero) {
     
     private static boolean todosIguais(String numero){
         for(int i = 1; i < numero.length(); i++){
-            if(numero.charAt(i) != numero.charAt(i)){
+            if(numero.charAt(i) != numero.charAt(0)){
                 return false;
             }
         }
@@ -41,7 +41,7 @@ public record Cpf(String numero) {
         int soma = 0;
         int peso = quantidade +1;
         
-        for(int i = 1; i < quantidade; i++){
+        for(int i = 0; i < quantidade; i++){
             int digito = numero.charAt(i) - '0';
             soma += digito * peso;
             peso--;
