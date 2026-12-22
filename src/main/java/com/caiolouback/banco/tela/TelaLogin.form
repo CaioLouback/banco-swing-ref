@@ -71,12 +71,9 @@
                               </Group>
                           </Group>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="passField" max="32767" attributes="0"/>
-                              <Component id="txtField_cpf" max="32767" attributes="0"/>
-                              <Group type="102" alignment="1" attributes="0">
-                                  <EmptySpace max="32767" attributes="0"/>
-                                  <Component id="jCheckBox1" min="-2" max="-2" attributes="0"/>
-                              </Group>
+                              <Component id="field_senha" max="32767" attributes="0"/>
+                              <Component id="field_cpf" max="32767" attributes="0"/>
+                              <Component id="chkMostrarSenha" alignment="1" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
@@ -103,15 +100,15 @@
                   <EmptySpace pref="29" max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="lbl_cpf" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="txtField_cpf" linkSize="6" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="field_cpf" linkSize="6" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="passField" linkSize="6" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="field_senha" linkSize="6" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="lbl_senha" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="jCheckBox1" min="-2" max="-2" attributes="0"/>
+                  <Component id="chkMostrarSenha" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="42" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="btn_entrar" linkSize="2" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -123,7 +120,7 @@
         </DimensionLayout>
       </Layout>
       <SubComponents>
-        <Component class="javax.swing.JFormattedTextField" name="txtField_cpf">
+        <Component class="javax.swing.JFormattedTextField" name="field_cpf">
           <Properties>
             <Property name="formatterFactory" type="javax.swing.JFormattedTextField$AbstractFormatterFactory" editor="org.netbeans.modules.form.editors.AbstractFormatterFactoryEditor" preCode="try {" postCode="} catch (java.text.ParseException ex) {&#xa;ex.printStackTrace();&#xa;}">
               <Format format="###.###.###-##" subtype="-1" type="5"/>
@@ -134,13 +131,16 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Entrar"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_entrarActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btn_criar_conta">
           <Properties>
             <Property name="text" type="java.lang.String" value="Criar"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JPasswordField" name="passField">
+        <Component class="javax.swing.JPasswordField" name="field_senha">
         </Component>
         <Component class="javax.swing.JLabel" name="lbl_cpf">
           <Properties>
@@ -152,13 +152,16 @@
             <Property name="text" type="java.lang.String" value="Senha:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JCheckBox" name="jCheckBox1">
+        <Component class="javax.swing.JCheckBox" name="chkMostrarSenha">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="12" style="2"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Mostrar Senha"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="chkMostrarSenhaActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="lbl_logo">
           <Properties>
