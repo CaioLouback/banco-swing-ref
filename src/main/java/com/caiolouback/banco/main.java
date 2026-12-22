@@ -1,16 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
-
 package com.caiolouback.banco;
 
-/**
- *
- * @author Caio Louback
- */
+import com.caiolouback.banco.tela.TelaLogin;
+
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        TelaLogin lg = new TelaLogin();
+        lg.setVisible(true);
     }
 }

@@ -4,6 +4,8 @@
  */
 package com.caiolouback.banco.tela;
 
+import javax.swing.ImageIcon;
+
 /**
  *
  * @author Caio Louback
@@ -14,7 +16,9 @@ public class TelaLogin extends javax.swing.JFrame {
      * Creates new form TelaLogin
      */
     public TelaLogin() {
+        setIconImage(new ImageIcon(getClass().getResource("/imagens/icone.png")).getImage());
         initComponents();
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -42,6 +46,12 @@ public class TelaLogin extends javax.swing.JFrame {
 
         painel_principal.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
+        try {
+            txtField_cpf.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("###.###.###-##")));
+        } catch (java.text.ParseException ex) {
+            ex.printStackTrace();
+        }
+
         btn_entrar.setText("Entrar");
 
         btn_criar_conta.setText("Criar");
@@ -53,7 +63,7 @@ public class TelaLogin extends javax.swing.JFrame {
         jCheckBox1.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         jCheckBox1.setText("Mostrar Senha");
 
-        lbl_logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/caiolouback/banco/resources/logo_login.png"))); // NOI18N
+        lbl_logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/logo_login.png"))); // NOI18N
 
         javax.swing.GroupLayout painel_principalLayout = new javax.swing.GroupLayout(painel_principal);
         painel_principal.setLayout(painel_principalLayout);
