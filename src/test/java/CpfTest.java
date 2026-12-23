@@ -33,6 +33,22 @@ public class CpfTest {
         }
     }
     
+    @Test
+    void recusaDigitosTodosIguais() {
+        try {
+            new Cpf("111.111.111-11");
+            fail("Deveria recusar");
+        } catch (CpfInvalidoException e) {
+            // deu o erro esperado
+        }
+    }
 
+    @Test
+    void aceitaComESemPontuacao() {
+        Cpf comPontos = new Cpf("529.982.247-25");
+        Cpf semPontos = new Cpf("52998224725");
+        assertEquals(comPontos, semPontos);
+    }
+    
     
 }
