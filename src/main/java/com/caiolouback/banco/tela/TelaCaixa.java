@@ -27,7 +27,7 @@ public class TelaCaixa extends javax.swing.JFrame {
 
         lblNome.setText("jLabel1");
 
-        btnSair.setText("Sait");
+        btnSair.setText("Sair");
         btnSair.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnSairActionPerformed(evt);
