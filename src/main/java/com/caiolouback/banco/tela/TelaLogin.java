@@ -4,7 +4,6 @@
  */
 package com.caiolouback.banco.tela;
 
-import javax.swing.ImageIcon;
 
 /**
  *
@@ -18,7 +17,7 @@ public class TelaLogin extends javax.swing.JFrame {
     private final char caractereOculto;
     
     public TelaLogin() {
-        setIconImage(new ImageIcon(getClass().getResource("/imagens/icone.png")).getImage());
+        Icones.aplicar(this);
         initComponents();
         setLocationRelativeTo(null);
         caractereOculto = field_senha.getEchoChar();
