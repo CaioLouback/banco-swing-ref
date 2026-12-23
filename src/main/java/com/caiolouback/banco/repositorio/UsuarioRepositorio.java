@@ -10,6 +10,6 @@ public interface UsuarioRepositorio {
 
     void salvar(Usuario... usuarios);
     Optional<Usuario> buscarCpf(Cpf cpf);
-    List listar();
+    List<Usuario> listar();
     
 }
