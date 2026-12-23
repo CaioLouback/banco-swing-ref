@@ -9,12 +9,12 @@ import javax.swing.JFrame;
 
 public class Navegador {
     
-    public static void abrirLogin(){
+    public void abrirLogin(){
         TelaLogin lg = new TelaLogin();
         lg.setVisible(true);
     }
     
-    public static void sair(JFrame atual){
+    public void sair(JFrame atual){
         atual.dispose();
         abrirLogin();
     }
