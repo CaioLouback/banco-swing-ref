@@ -1,16 +1,28 @@
 package com.caiolouback.banco.tela;
 
+import com.caiolouback.banco.modelo.Cpf;
+import com.caiolouback.banco.modelo.Usuario;
+import com.caiolouback.banco.modelo.excecao.BancoException;
+import com.caiolouback.banco.servico.ServicoLogin;
+
 
 public class TelaLogin extends javax.swing.JFrame {
 
    
     private final char caractereOculto;
+    private final ServicoLogin servicoLogin;
+    private final Navegador navegador;
     
-    public TelaLogin() {
+    
+    
+    public TelaLogin(ServicoLogin servicoLogin, Navegador navegador) {
+        this.servicoLogin = servicoLogin;
+        this.navegador = navegador;
         Icones.aplicar(this);
         initComponents();
         setLocationRelativeTo(null);
         caractereOculto = field_senha.getEchoChar();
+        getRootPane().setDefaultButton(btn_entrar); // Enter entra
     }
 
    
@@ -144,8 +156,21 @@ public class TelaLogin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btn_entrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_entrarActionPerformed
-        String cpf = field_cpf.getText();
-        char[] senha = field_senha.getPassword();
+        try{
+            String candidato = field_cpf.getText();
+            char[] senha = field_senha.getPassword();
+            
+            Cpf cpf = new Cpf(candidato);
+            Usuario user = servicoLogin.autenticar(cpf, senha);
+            navegador.abrirInicio(user);
+            this.dispose();
+        } catch(BancoException e) {
+            Mensagens.erro(this, e.getMessage());
+        }
+        
+        
+        
+        
         
     }//GEN-LAST:event_btn_entrarActionPerformed
 

@@ -10,10 +10,10 @@ import com.caiolouback.banco.tela.Navegador;
 public class Main {
 
     public static void main(String[] args) {
-        UsuarioRepositorio user = new UsuarioRepositorioMemoria();
-        DadosIniciais.carregar(user);
-        ServicoLogin login =  new ServicoLogin(user);
-        Navegador navegador = new Navegador();
+        UsuarioRepositorio repositorio = new UsuarioRepositorioMemoria();
+        DadosIniciais.carregar(repositorio);
+        ServicoLogin login =  new ServicoLogin(repositorio);
+        Navegador navegador = new Navegador(login);
         navegador.abrirLogin();
     }
 }
