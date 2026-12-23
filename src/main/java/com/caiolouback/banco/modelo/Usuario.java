@@ -1,7 +1,7 @@
 package com.caiolouback.banco.modelo;
 
 
-public abstract class Usuario {
+public abstract sealed class Usuario permits Cliente, Caixa, Gerente {
     private final String nome;
     private final Cpf cpf;
     private final Senha senha;
