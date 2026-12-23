@@ -10,6 +10,7 @@ public class TelaCliente extends javax.swing.JFrame {
         initComponents();
         Icones.aplicar(this);
         lblNome.setText("Seja Bem-vindo: " + cliente.getNome());
+        pack();
         setLocationRelativeTo(null);
     }
 
