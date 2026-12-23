@@ -4,8 +4,10 @@ import com.caiolouback.banco.modelo.Caixa;
 
 public class TelaCaixa extends javax.swing.JFrame {
 
+    private final Navegador navegador;
    
-    public TelaCaixa(Caixa caixa) {
+    public TelaCaixa(Caixa caixa, Navegador navegador) {
+        this.navegador = navegador;
         initComponents();
         Icones.aplicar(this);
         lblNome.setText("Seja Bem-vindo: Caixa " + caixa.getNome());
@@ -26,6 +28,11 @@ public class TelaCaixa extends javax.swing.JFrame {
         lblNome.setText("jLabel1");
 
         btnSair.setText("Sait");
+        btnSair.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSairActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -52,6 +59,10 @@ public class TelaCaixa extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+        navegador.sair(this);
+    }//GEN-LAST:event_btnSairActionPerformed
 
   
 

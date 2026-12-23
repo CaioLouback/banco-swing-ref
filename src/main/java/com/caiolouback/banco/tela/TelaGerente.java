@@ -5,8 +5,10 @@ import com.caiolouback.banco.modelo.Gerente;
 
 public class TelaGerente extends javax.swing.JFrame {
 
+    private final Navegador navegador;
     
-    public TelaGerente(Gerente gerente) {
+    public TelaGerente(Gerente gerente, Navegador navegador) {
+        this.navegador = navegador;
         initComponents();
         Icones.aplicar(this);
         lblNome.setText("Seja Bem-vindo: Gerente " + gerente.getNome());
@@ -27,6 +29,11 @@ public class TelaGerente extends javax.swing.JFrame {
         lblNome.setText("jLabel1");
 
         btnSair.setText("Sair");
+        btnSair.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSairActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -54,6 +61,10 @@ public class TelaGerente extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+        navegador.sair(this);
+    }//GEN-LAST:event_btnSairActionPerformed
 
   
     // Variables declaration - do not modify//GEN-BEGIN:variables

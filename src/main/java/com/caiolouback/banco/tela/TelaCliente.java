@@ -5,8 +5,10 @@ import com.caiolouback.banco.modelo.Cliente;
 
 public class TelaCliente extends javax.swing.JFrame {
 
+   private final Navegador navegador;
    
-    public TelaCliente(Cliente cliente) {
+    public TelaCliente(Cliente cliente, Navegador navegador) {
+        this.navegador = navegador;
         initComponents();
         Icones.aplicar(this);
         lblNome.setText("Seja Bem-vindo: " + cliente.getNome());
@@ -20,14 +22,19 @@ public class TelaCliente extends javax.swing.JFrame {
     private void initComponents() {
 
         painel_cliente = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
+        btnSair = new javax.swing.JButton();
         lblNome = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Cliente");
         setResizable(false);
 
-        jButton1.setText("Sair");
+        btnSair.setText("Sair");
+        btnSair.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSairActionPerformed(evt);
+            }
+        });
 
         lblNome.setText("Cliente");
 
@@ -37,7 +44,7 @@ public class TelaCliente extends javax.swing.JFrame {
             painel_clienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, painel_clienteLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton1)
+                .addComponent(btnSair)
                 .addGap(133, 133, 133))
             .addGroup(painel_clienteLayout.createSequentialGroup()
                 .addGap(261, 261, 261)
@@ -50,7 +57,7 @@ public class TelaCliente extends javax.swing.JFrame {
                 .addContainerGap(206, Short.MAX_VALUE)
                 .addComponent(lblNome)
                 .addGap(136, 136, 136)
-                .addComponent(jButton1)
+                .addComponent(btnSair)
                 .addGap(71, 71, 71))
         );
 
@@ -70,11 +77,15 @@ public class TelaCliente extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+        navegador.sair(this);
+    }//GEN-LAST:event_btnSairActionPerformed
+
    
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnSair;
     private javax.swing.JLabel lblNome;
     private javax.swing.JPanel painel_cliente;
     // End of variables declaration//GEN-END:variables
