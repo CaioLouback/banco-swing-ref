@@ -21,7 +21,7 @@ public abstract class Usuario {
     }
     
     public boolean senhaConfere(char[] senha_){
-        return confere(senha_);
+        return senha.confere(senha_);
     }
     
 }
