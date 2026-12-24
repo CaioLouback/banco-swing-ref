@@ -8,10 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public abstract class  Conta {
+public class Conta {
     private final String numero;
-    private BigDecimal saldo;
+    private BigDecimal saldo = BigDecimal.ZERO;
     private final List<Transacao> transacoes = new ArrayList<>();
+   
     
     protected Conta(String numero){
         this.numero = numero;
@@ -19,7 +20,9 @@ public abstract class  Conta {
         
     }
     
-    public abstract BigDecimal saldoDisponivel();
+    public BigDecimal saldoDisponivel(){
+        return saldo.add(saldo);
+    }
     
     private void validarValor(BigDecimal valor){
         if(valor.signum() <= 0 || valor.scale() > 2){
