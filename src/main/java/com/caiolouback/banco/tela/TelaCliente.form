@@ -55,7 +55,7 @@
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="206" max="-2" attributes="0"/>
-                          <Component id="box" min="-2" max="-2" attributes="0"/>
+                          <Component id="chkMostrarSaldo" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="57" max="-2" attributes="0"/>
@@ -104,7 +104,7 @@
                   <EmptySpace min="-2" pref="58" max="-2" attributes="0"/>
                   <Component id="lblSaldo" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                  <Component id="box" min="-2" max="-2" attributes="0"/>
+                  <Component id="chkMostrarSaldo" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="btnSair" linkSize="2" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="11" max="-2" attributes="0"/>
@@ -146,7 +146,7 @@
         </Component>
         <Component class="javax.swing.JButton" name="btnEmprestimo">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Emprestimo"/>
+            <Property name="text" type="java.lang.String" value="Empr&#xe9;stimo"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="btnExtrato">
@@ -164,10 +164,17 @@
             <Property name="text" type="java.lang.String" value="Saldo"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JCheckBox" name="box">
+        <Component class="javax.swing.JCheckBox" name="chkMostrarSaldo">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="12" style="2"/>
+            </Property>
+            <Property name="selected" type="boolean" value="true"/>
             <Property name="text" type="java.lang.String" value="Mostrar Saldo"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="chkMostrarSaldoActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>

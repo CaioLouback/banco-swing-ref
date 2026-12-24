@@ -5,17 +5,27 @@ import com.caiolouback.banco.modelo.Cliente;
 
 public class TelaCliente extends javax.swing.JFrame {
 
-   private final Navegador navegador;
-   
-    public TelaCliente(Cliente cliente, Navegador navegador) {
-        this.navegador = navegador;
-        initComponents();
-        Icones.aplicar(this);
-        lblNome.setText("Seja Bem-vindo: " + cliente.getNome());
-        pack();
-        setLocationRelativeTo(null);
-    }
+    private final Navegador navegador;
+    private final Cliente cliente;
 
+    public TelaCliente(Cliente cliente, Navegador navegador) {
+       this.navegador = navegador;
+       this.cliente = cliente;
+       initComponents();
+       Icones.aplicar(this);
+       lblNome.setText(cliente.getNome());
+       atualizarSaldo();
+       pack();
+       setLocationRelativeTo(null);
+    }
+    
+    private void atualizarSaldo() {
+        if (chkMostrarSaldo.isSelected()) {
+            lblSaldo.setText("Saldo: " + Formatos.dinheiro(cliente.getConta().getSaldo()));
+        } else {
+            lblSaldo.setText("Saldo: R$ ****");
+        }
+    }
     
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -30,7 +40,7 @@ public class TelaCliente extends javax.swing.JFrame {
         btnExtrato = new javax.swing.JButton();
         btnTransferir = new javax.swing.JButton();
         lblSaldo = new javax.swing.JLabel();
-        box = new javax.swing.JCheckBox();
+        chkMostrarSaldo = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Cliente");
@@ -51,7 +61,7 @@ public class TelaCliente extends javax.swing.JFrame {
         lblBoasVindas.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblBoasVindas.setText("SEJA BEM-VINDO: ");
 
-        btnEmprestimo.setText("Emprestimo");
+        btnEmprestimo.setText("Empréstimo");
 
         btnExtrato.setText("Extrato");
 
@@ -59,7 +69,14 @@ public class TelaCliente extends javax.swing.JFrame {
 
         lblSaldo.setText("Saldo");
 
-        box.setText("Mostrar Saldo");
+        chkMostrarSaldo.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        chkMostrarSaldo.setSelected(true);
+        chkMostrarSaldo.setText("Mostrar Saldo");
+        chkMostrarSaldo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkMostrarSaldoActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout painel_clienteLayout = new javax.swing.GroupLayout(painel_cliente);
         painel_cliente.setLayout(painel_clienteLayout);
@@ -75,7 +92,7 @@ public class TelaCliente extends javax.swing.JFrame {
                         .addComponent(lblSaldo))
                     .addGroup(painel_clienteLayout.createSequentialGroup()
                         .addGap(206, 206, 206)
-                        .addComponent(box))
+                        .addComponent(chkMostrarSaldo))
                     .addGroup(painel_clienteLayout.createSequentialGroup()
                         .addGap(57, 57, 57)
                         .addComponent(btnTransferir)
@@ -116,7 +133,7 @@ public class TelaCliente extends javax.swing.JFrame {
                 .addGap(58, 58, 58)
                 .addComponent(lblSaldo)
                 .addGap(18, 18, 18)
-                .addComponent(box)
+                .addComponent(chkMostrarSaldo)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnSair)
                 .addGap(11, 11, 11))
@@ -144,15 +161,19 @@ public class TelaCliente extends javax.swing.JFrame {
         navegador.sair(this);
     }//GEN-LAST:event_btnSairActionPerformed
 
+    private void chkMostrarSaldoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkMostrarSaldoActionPerformed
+        atualizarSaldo();
+    }//GEN-LAST:event_chkMostrarSaldoActionPerformed
+
    
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JCheckBox box;
     private javax.swing.JButton btnEmprestimo;
     private javax.swing.JButton btnExtrato;
     private javax.swing.JButton btnSair;
     private javax.swing.JButton btnTransferir;
+    private javax.swing.JCheckBox chkMostrarSaldo;
     private javax.swing.JLabel lblBoasVindas;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblNome;
