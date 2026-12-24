@@ -14,14 +14,14 @@ public class Conta {
     private final List<Transacao> transacoes = new ArrayList<>();
    
     
-    protected Conta(String numero){
+    public Conta(String numero){
         this.numero = numero;
         creditar(new BigDecimal("100.00"), TipoTransacao.DEPOSITO);
         
     }
     
     public BigDecimal saldoDisponivel(){
-        return saldo.add(saldo);
+        return saldo;
     }
     
     private void validarValor(BigDecimal valor){
