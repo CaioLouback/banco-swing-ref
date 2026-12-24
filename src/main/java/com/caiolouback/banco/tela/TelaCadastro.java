@@ -9,7 +9,8 @@ import javax.swing.JFrame;
 
 
 public class TelaCadastro extends javax.swing.JDialog {
-
+    private final ServicoCadastro servicoCadastro;
+    private final char caractereOculto;
   
     public TelaCadastro(JFrame pai, ServicoCadastro servicoCadastro) {
         super(pai, true);

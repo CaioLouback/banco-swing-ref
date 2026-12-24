@@ -60,6 +60,11 @@ public class TelaLogin extends javax.swing.JFrame {
         });
 
         btn_criar_conta.setText("Criar");
+        btn_criar_conta.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_criar_contaActionPerformed(evt);
+            }
+        });
 
         lbl_cpf.setText("CPF:");
 
@@ -177,6 +182,10 @@ public class TelaLogin extends javax.swing.JFrame {
             field_senha.setEchoChar(caractereOculto);
         }
     }//GEN-LAST:event_chkMostrarSenhaActionPerformed
+
+    private void btn_criar_contaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_criar_contaActionPerformed
+        navegador.abrirCadastro(this);
+    }//GEN-LAST:event_btn_criar_contaActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

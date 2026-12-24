@@ -2,6 +2,7 @@ package com.caiolouback.banco;
 
 import com.caiolouback.banco.repositorio.UsuarioRepositorio;
 import com.caiolouback.banco.repositorio.UsuarioRepositorioMemoria;
+import com.caiolouback.banco.servico.ServicoCadastro;
 import com.caiolouback.banco.servico.ServicoLogin;
 import com.caiolouback.banco.tela.Navegador;
 
@@ -13,7 +14,8 @@ public class Main {
         UsuarioRepositorio repositorio = new UsuarioRepositorioMemoria();
         DadosIniciais.carregar(repositorio);
         ServicoLogin login =  new ServicoLogin(repositorio);
-        Navegador navegador = new Navegador(login);
+        ServicoCadastro cadastro = new ServicoCadastro(repositorio);
+        Navegador navegador = new Navegador(login, cadastro);
         navegador.abrirLogin();
     }
 }
