@@ -54,11 +54,13 @@ public class TelaCliente extends javax.swing.JFrame {
         });
 
         lblNome.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblNome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblNome.setText("NOME DO CLIENTE");
 
         lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/logo3.png"))); // NOI18N
 
         lblBoasVindas.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblBoasVindas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblBoasVindas.setText("SEJA BEM-VINDO: ");
 
         btnEmprestimo.setText("Empréstimo");
@@ -67,6 +69,7 @@ public class TelaCliente extends javax.swing.JFrame {
 
         btnTransferir.setText("Transferir");
 
+        lblSaldo.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         lblSaldo.setText("Saldo");
 
         chkMostrarSaldo.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
@@ -82,36 +85,34 @@ public class TelaCliente extends javax.swing.JFrame {
         painel_cliente.setLayout(painel_clienteLayout);
         painel_clienteLayout.setHorizontalGroup(
             painel_clienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, painel_clienteLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnSair)
+                .addGap(30, 30, 30))
             .addGroup(painel_clienteLayout.createSequentialGroup()
                 .addGroup(painel_clienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(painel_clienteLayout.createSequentialGroup()
+                        .addGap(81, 81, 81)
+                        .addComponent(lblSaldo))
                     .addGroup(painel_clienteLayout.createSequentialGroup()
                         .addGap(29, 29, 29)
                         .addComponent(lblLogo))
                     .addGroup(painel_clienteLayout.createSequentialGroup()
-                        .addGap(231, 231, 231)
-                        .addComponent(lblSaldo))
-                    .addGroup(painel_clienteLayout.createSequentialGroup()
-                        .addGap(206, 206, 206)
-                        .addComponent(chkMostrarSaldo))
-                    .addGroup(painel_clienteLayout.createSequentialGroup()
-                        .addGap(57, 57, 57)
-                        .addComponent(btnTransferir)
+                        .addGap(56, 56, 56)
+                        .addGroup(painel_clienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(chkMostrarSaldo)
+                            .addComponent(btnTransferir))
                         .addGap(28, 28, 28)
                         .addComponent(btnExtrato)
                         .addGap(29, 29, 29)
                         .addComponent(btnEmprestimo)))
                 .addContainerGap(39, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, painel_clienteLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap()
                 .addGroup(painel_clienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, painel_clienteLayout.createSequentialGroup()
-                        .addComponent(lblBoasVindas)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblNome)
-                        .addGap(133, 133, 133))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, painel_clienteLayout.createSequentialGroup()
-                        .addComponent(btnSair)
-                        .addGap(30, 30, 30))))
+                    .addComponent(lblNome, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblBoasVindas, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         painel_clienteLayout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {btnEmprestimo, btnExtrato, btnSair, btnTransferir});
@@ -121,20 +122,20 @@ public class TelaCliente extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, painel_clienteLayout.createSequentialGroup()
                 .addGap(29, 29, 29)
                 .addComponent(lblLogo)
-                .addGap(18, 18, 18)
-                .addGroup(painel_clienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblBoasVindas)
-                    .addComponent(lblNome))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 77, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblBoasVindas)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblNome)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 51, Short.MAX_VALUE)
                 .addGroup(painel_clienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnTransferir)
                     .addComponent(btnExtrato)
                     .addComponent(btnEmprestimo))
-                .addGap(58, 58, 58)
+                .addGap(65, 65, 65)
                 .addComponent(lblSaldo)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(chkMostrarSaldo)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(5, 5, 5)
                 .addComponent(btnSair)
                 .addGap(11, 11, 11))
         );
