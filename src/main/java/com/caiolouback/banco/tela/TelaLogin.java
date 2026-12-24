@@ -168,10 +168,6 @@ public class TelaLogin extends javax.swing.JFrame {
             Mensagens.erro(this, e.getMessage());
         }
         
-        
-        
-        
-        
     }//GEN-LAST:event_btn_entrarActionPerformed
 
     private void chkMostrarSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkMostrarSenhaActionPerformed
