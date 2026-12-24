@@ -9,13 +9,14 @@ import com.caiolouback.banco.servico.ServicoLogin;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 import org.junit.jupiter.api.Test;
+import com.caiolouback.banco.modelo.Conta;
 
 public class ServicoLoginTest {
 
     private ServicoLogin criarServicoComAna() {
         Cpf cpf = new Cpf("529.982.247-25");
         Senha senha = Senha.criar("abc123".toCharArray());
-        Cliente ana = new Cliente("Ana", cpf, senha);
+        Cliente ana = new Cliente("Ana", cpf, senha, new Conta("1"));
 
         UsuarioRepositorio repositorio = new UsuarioRepositorioMemoria();
         repositorio.salvar(ana);
