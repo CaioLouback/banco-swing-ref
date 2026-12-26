@@ -10,4 +10,14 @@ public class Formatos {
         Locale brasil = Locale.of("pt", "BR");
         return NumberFormat.getCurrencyInstance(brasil).format(valor);
     }
+    
+    public static BigDecimal lerDinheiro(String texto) {
+        String limpo = texto.trim();
+
+        if (!limpo.matches("\\d+(,\\d{1,2})?")) {
+            throw new ValorInvalidoException();
+        }
+
+        return new BigDecimal(limpo.replace(",", "."));
+    }
 }
