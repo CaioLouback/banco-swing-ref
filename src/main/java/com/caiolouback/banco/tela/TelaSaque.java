@@ -3,15 +3,21 @@ package com.caiolouback.banco.tela;
 
 import com.caiolouback.banco.modelo.Cpf;
 import com.caiolouback.banco.modelo.excecao.BancoException;
+import com.caiolouback.banco.servico.ServicoConta;
 import java.math.BigDecimal;
+import javax.swing.JFrame;
 
 
 public class TelaSaque extends javax.swing.JDialog {
 
-    
-    public TelaSaque(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    private final ServicoConta servicoConta;
+
+    public TelaSaque(JFrame pai, ServicoConta servicoConta) {
+        super(pai, true);
+        this.servicoConta = servicoConta;
         initComponents();
+        getRootPane().setDefaultButton(btnSacar);
+        setLocationRelativeTo(pai);
     }
 
     
