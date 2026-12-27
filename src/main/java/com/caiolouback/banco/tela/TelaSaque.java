@@ -1,6 +1,10 @@
 
 package com.caiolouback.banco.tela;
 
+import com.caiolouback.banco.modelo.Cpf;
+import com.caiolouback.banco.modelo.excecao.BancoException;
+import java.math.BigDecimal;
+
 
 public class TelaSaque extends javax.swing.JDialog {
 
@@ -28,8 +32,18 @@ public class TelaSaque extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         btnSacar.setText("Sacar");
+        btnSacar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSacarActionPerformed(evt);
+            }
+        });
 
         btnCancelar.setText("Cancelar");
+        btnCancelar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCancelarActionPerformed(evt);
+            }
+        });
 
         lblTitulol.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblTitulol.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -106,6 +120,22 @@ public class TelaSaque extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSacarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSacarActionPerformed
+        try {
+        Cpf cpf = new Cpf(txtCpf.getText());
+        BigDecimal valor = Formatos.lerDinheiro(txtValor.getText());
+        servicoConta.sacar(cpf, txtSenha.getPassword(), valor);
+        Mensagens.sucesso(this, "Saque de " + Formatos.dinheiro(valor) + " realizado!");
+        dispose();
+    } catch (BancoException e) {
+        Mensagens.erro(this, e.getMessage());
+    }
+    }//GEN-LAST:event_btnSacarActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -10,7 +10,7 @@ public class TelaCaixa extends javax.swing.JFrame {
         this.navegador = navegador;
         initComponents();
         Icones.aplicar(this);
-        lblNome.setText("Seja Bem-vindo: Caixa " + caixa.getNome());
+        lblTitulo.setText("Seja Bem-vindo: Caixa " + caixa.getNome());
         pack();
         setLocationRelativeTo(null);
     }
@@ -21,18 +21,18 @@ public class TelaCaixa extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        lblNome = new javax.swing.JLabel();
+        lblTitulo = new javax.swing.JLabel();
         btnSair = new javax.swing.JButton();
         btnDeposito = new javax.swing.JButton();
         btnTransferencia = new javax.swing.JButton();
         btnSaque = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
+        lblNome = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Caixa");
         setResizable(false);
 
-        lblNome.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/logo3.png"))); // NOI18N
+        lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/logo3.png"))); // NOI18N
 
         btnSair.setText("Sair");
         btnSair.addActionListener(new java.awt.event.ActionListener() {
@@ -47,9 +47,9 @@ public class TelaCaixa extends javax.swing.JFrame {
 
         btnSaque.setText("Saque");
 
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("nome");
-        jLabel1.setToolTipText("");
+        lblNome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblNome.setText("nome");
+        lblNome.setToolTipText("");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -62,7 +62,7 @@ public class TelaCaixa extends javax.swing.JFrame {
                         .addComponent(btnSair))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(lblNome)
+                        .addComponent(lblTitulo)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -74,7 +74,7 @@ public class TelaCaixa extends javax.swing.JFrame {
                 .addComponent(btnSaque)
                 .addGap(41, 41, 41))
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblNome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -84,9 +84,9 @@ public class TelaCaixa extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblNome)
+                .addComponent(lblTitulo)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel1)
+                .addComponent(lblNome)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 81, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnDeposito)
@@ -127,8 +127,8 @@ public class TelaCaixa extends javax.swing.JFrame {
     private javax.swing.JButton btnSair;
     private javax.swing.JButton btnSaque;
     private javax.swing.JButton btnTransferencia;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblNome;
+    private javax.swing.JLabel lblTitulo;
     // End of variables declaration//GEN-END:variables
 }
