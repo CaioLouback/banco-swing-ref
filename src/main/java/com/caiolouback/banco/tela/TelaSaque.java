@@ -49,15 +49,13 @@ public class TelaSaque extends javax.swing.JDialog {
 
         jLabel2.setText("CPF:");
 
-        jLabel3.setText("Valor");
+        jLabel3.setText("Valor:");
 
         try {
             txtCpf.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("###.###.###-##")));
         } catch (java.text.ParseException ex) {
             ex.printStackTrace();
         }
-
-        jTextField1.setText("Valor: R$");
 
         jLabel1.setText("Senha:");
 
@@ -73,7 +71,7 @@ public class TelaSaque extends javax.swing.JDialog {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jLabel2)
                             .addComponent(jLabel3))
-                        .addGap(20, 20, 20)
+                        .addGap(17, 17, 17)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jTextField1)
                             .addComponent(txtCpf)))
