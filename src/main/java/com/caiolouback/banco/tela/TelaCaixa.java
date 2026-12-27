@@ -10,7 +10,7 @@ public class TelaCaixa extends javax.swing.JFrame {
         this.navegador = navegador;
         initComponents();
         Icones.aplicar(this);
-        lblTitulo.setText("Seja Bem-vindo: Caixa " + caixa.getNome());
+        lblNome.setText("Seja Bem-vindo: Caixa " + caixa.getNome());
         pack();
         setLocationRelativeTo(null);
     }
