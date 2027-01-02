@@ -113,6 +113,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Dep&#xf3;sito"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnDepositoActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnTransferencia">
           <Properties>
@@ -123,6 +126,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Saque"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSaqueActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="lblNome">
           <Properties>
