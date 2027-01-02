@@ -66,6 +66,11 @@ public class TelaCliente extends javax.swing.JFrame {
         btnEmprestimo.setText("Empréstimo");
 
         btnExtrato.setText("Extrato");
+        btnExtrato.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExtratoActionPerformed(evt);
+            }
+        });
 
         btnTransferir.setText("Transferir");
         btnTransferir.addActionListener(new java.awt.event.ActionListener() {
@@ -174,6 +179,10 @@ public class TelaCliente extends javax.swing.JFrame {
         navegador.abrirTransferenciaDoCliente(this, cliente.getCpf());
         atualizarSaldo();
     }//GEN-LAST:event_btnTransferirActionPerformed
+
+    private void btnExtratoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExtratoActionPerformed
+        navegador.abrirExtrato(this, cliente.getCpf());
+    }//GEN-LAST:event_btnExtratoActionPerformed
 
    
    

@@ -70,6 +70,8 @@ public class Navegador {
         tela.setVisible(true);
     }
     
-    
+    public void abrirExtrato(JFrame pai, Cpf cpf) {
+        new TelaExtrato(pai, servicoConta, cpf).setVisible(true);
+    }
     
 }
