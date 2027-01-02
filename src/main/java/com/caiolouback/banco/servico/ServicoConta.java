@@ -2,11 +2,13 @@ package com.caiolouback.banco.servico;
 
 import com.caiolouback.banco.modelo.Cliente;
 import com.caiolouback.banco.modelo.Cpf;
+import com.caiolouback.banco.modelo.Transacao;
 import com.caiolouback.banco.modelo.Usuario;
 import com.caiolouback.banco.modelo.excecao.ClienteNaoEncontradoException;
 import com.caiolouback.banco.modelo.excecao.CredenciaisInvalidasException;
 import com.caiolouback.banco.repositorio.UsuarioRepositorio;
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 public class ServicoConta {
@@ -61,7 +63,10 @@ public class ServicoConta {
         repositorio.salvar(origem, destino);
     }
     
-    
+    public List<Transacao> consultarExtrato(Cpf cpf) {
+        Cliente cliente = buscarCliente(cpf);
+        return cliente.getConta().getTransacoes();
+    }
     
     
     
