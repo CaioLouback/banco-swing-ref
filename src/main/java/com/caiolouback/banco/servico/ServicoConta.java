@@ -48,4 +48,21 @@ public class ServicoConta {
 
         throw new ClienteNaoEncontradoException();
     }
+    
+    public void transferir(Cpf cpfOrigem, char[] senha, Cpf cpfDestino, BigDecimal valor) {
+        Cliente origem = buscarCliente(cpfOrigem);
+
+        if (!origem.senhaConfere(senha)) {
+            throw new CredenciaisInvalidasException();
+        }
+
+        Cliente destino = buscarCliente(cpfDestino);
+        origem.getConta().transferirPara(destino.getConta(), valor);
+        repositorio.salvar(origem, destino);
+    }
+    
+    
+    
+    
+    
 }
