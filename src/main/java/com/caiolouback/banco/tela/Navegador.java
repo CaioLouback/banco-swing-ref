@@ -2,6 +2,7 @@ package com.caiolouback.banco.tela;
 
 import com.caiolouback.banco.modelo.Caixa;
 import com.caiolouback.banco.modelo.Cliente;
+import com.caiolouback.banco.modelo.Cpf;
 import com.caiolouback.banco.modelo.Gerente;
 import com.caiolouback.banco.modelo.Usuario;
 import com.caiolouback.banco.servico.ServicoCadastro;
@@ -59,6 +60,15 @@ public class Navegador {
         }
     }
     
+    public void abrirTransferencia(JFrame pai) {
+        new TelaTransferencia(pai, servicoConta).setVisible(true);
+    }
+
+    public void abrirTransferenciaDoCliente(JFrame pai, Cpf cpfOrigem) {
+        TelaTransferencia tela = new TelaTransferencia(pai, servicoConta);
+        tela.travarOrigem(cpfOrigem);
+        tela.setVisible(true);
+    }
     
     
     

@@ -1,13 +1,28 @@
 
 package com.caiolouback.banco.tela;
 
+import com.caiolouback.banco.modelo.Cpf;
+import com.caiolouback.banco.modelo.excecao.BancoException;
+import com.caiolouback.banco.servico.ServicoConta;
+import java.math.BigDecimal;
+import javax.swing.JFrame;
+
 
 public class TelaTransferencia extends javax.swing.JDialog {
 
-    
-    public TelaTransferencia(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    private final ServicoConta servicoConta;
+
+    public TelaTransferencia(JFrame pai, ServicoConta servicoConta) {
+        super(pai, true);
+        this.servicoConta = servicoConta;
         initComponents();
+        getRootPane().setDefaultButton(btnTransferir);
+        setLocationRelativeTo(pai);
+    }
+
+    public void travarOrigem(Cpf cpf) {
+        txtCpfOrigem.setText(cpf.formatado());
+        txtCpfOrigem.setEditable(false);
     }
 
     
@@ -48,8 +63,18 @@ public class TelaTransferencia extends javax.swing.JDialog {
         }
 
         btnTransferir.setText("Transferir");
+        btnTransferir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTransferirActionPerformed(evt);
+            }
+        });
 
         btnCancelar.setText("Cancelar");
+        btnCancelar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCancelarActionPerformed(evt);
+            }
+        });
 
         lblCpfOrigem.setText("CPF Origem:");
 
@@ -142,6 +167,23 @@ public class TelaTransferencia extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnTransferirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransferirActionPerformed
+        try {
+            Cpf origem = new Cpf(txtCpfOrigem.getText());
+            Cpf destino = new Cpf(txtCpfDestino.getText());
+            BigDecimal valor = Formatos.lerDinheiro(txtValor.getText());
+            servicoConta.transferir(origem, txtSenha.getPassword(), destino, valor);
+            Mensagens.sucesso(this, "Transferência de " + Formatos.dinheiro(valor) + " realizada!");
+            dispose();
+        } catch (BancoException e) {
+            Mensagens.erro(this, e.getMessage());
+        }
+    }//GEN-LAST:event_btnTransferirActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     
    

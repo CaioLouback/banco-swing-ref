@@ -68,6 +68,11 @@ public class TelaCliente extends javax.swing.JFrame {
         btnExtrato.setText("Extrato");
 
         btnTransferir.setText("Transferir");
+        btnTransferir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTransferirActionPerformed(evt);
+            }
+        });
 
         lblSaldo.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         lblSaldo.setText("Saldo");
@@ -164,6 +169,11 @@ public class TelaCliente extends javax.swing.JFrame {
     private void chkMostrarSaldoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkMostrarSaldoActionPerformed
         atualizarSaldo();
     }//GEN-LAST:event_chkMostrarSaldoActionPerformed
+
+    private void btnTransferirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransferirActionPerformed
+        navegador.abrirTransferenciaDoCliente(this, cliente.getCpf());
+        atualizarSaldo();
+    }//GEN-LAST:event_btnTransferirActionPerformed
 
    
    

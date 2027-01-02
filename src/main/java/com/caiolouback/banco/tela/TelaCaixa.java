@@ -49,6 +49,11 @@ public class TelaCaixa extends javax.swing.JFrame {
         });
 
         btnTransferencia.setText("Transferência");
+        btnTransferencia.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTransferenciaActionPerformed(evt);
+            }
+        });
 
         btnSaque.setText("Saque");
         btnSaque.addActionListener(new java.awt.event.ActionListener() {
@@ -137,6 +142,10 @@ public class TelaCaixa extends javax.swing.JFrame {
     private void btnSaqueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaqueActionPerformed
         navegador.abrirSaque(this);
     }//GEN-LAST:event_btnSaqueActionPerformed
+
+    private void btnTransferenciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransferenciaActionPerformed
+        navegador.abrirTransferencia(this);
+    }//GEN-LAST:event_btnTransferenciaActionPerformed
 
   
 
